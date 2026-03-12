@@ -4,23 +4,19 @@ on:
     paths:
       - ".github/workflows/codeQL.yml"
   workflow_dispatch:
-
 jobs:
   grade-learner:
-    if: github.event_name == 'push' # Apply additional filters as needed
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v2
         with:
-          config-file: .github/codeql/codeql-config.yml
-
+          config-file: ./.github/codeql/codeql-config.yml
       - name: Grade exercise-reference-a-codeql-query activity
         id: events
         uses: ./.github/actions/local-action
-
       - name: Grading results
         uses: githubtraining/looking-glass-action@v1.0.0
         with:
@@ -31,4 +27,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: troubleshooting steps
-        run: echo "See the following doc for help with referencing a CodeQL query:https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning" #Help the user to troubleshoot the activity
+        run: echo "See the following doc for help with referencing a CodeQL query:https://docs.github.com/en/code-security/code-scanning/automatically-scanning-your-code-for-vulnerabilities-and-errors/configuring-code-scanning"
